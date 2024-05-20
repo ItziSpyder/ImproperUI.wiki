@@ -42,6 +42,8 @@ Initialize the API. To do this, you call the `init()` function on `ImproperUIAPI
 
 - A list of script paths that are located in `src/main/resources/` of your mod
 
+- By convention, you should create your scripts inside of `src/main/resources/assets/YOURMODID/improperui/` folder
+
 **DO NOTE THAT WHEN YOU ACTUALY TRY TO PARSE OR RUN THE SCRIPTS, YOU REFERENCE THE SCRIPT FILE'S NAME NOT THE PATH DECLARED HERE!**
 
 ```java
@@ -54,9 +56,31 @@ public class ImproperUI implements ModInitializer {
 
         ImproperUIAPI.init("improperui", ImproperUI.class,
 
-                "scripts/what.ui",
+                "assets/improperui/improperui/what.ui",
 
-                "scripts/screen.ui"
+                "assets/improperui/improperui/screen.ui"
+
+        );
+
+    }
+
+}
+
+```
+
+```java
+
+public class YourModInitializer implements ModInitializer {
+
+    @Override
+
+    public void onInitialize() {
+
+        ImproperUIAPI.init("yourModId", YourModInitializer.class,
+
+                "assets/yourModId/improperui/yourscreen1.ui",
+
+                "assets/yourModId/improperui/yourscreen2.ui"
 
         );
 
